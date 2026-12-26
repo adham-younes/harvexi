@@ -3,8 +3,12 @@ import {
   mkdirSync,
   readFileSync,
   writeFileSync,
-  copyFileSync,
+  chmodSync,
+  readdirSync,
+  renameSync,
+  utimesSync,
   existsSync,
+  lstatSync,
   rmSync,
   statSync,
 } from "node:fs";
@@ -25,7 +29,13 @@ assert.equal(
   "dc343c2ffa2f0be59215533313e91de735c79590c3079ca950bf2fd345e00470",
   "Only reviewed public fixtures may be packaged",
 );
-if (existsSync(dist)) rmSync(dist, { recursive: true });
+if (existsSync(dist)) {
+  assert(
+    lstatSync(dist).isDirectory(),
+    "Refuse to replace non-directory output",
+  );
+  rmSync(dist, { recursive: true });
+}
 function write(name, data) {
   mkdirSync(dirname(dist + "/" + name), { recursive: true });
   writeFileSync(dist + "/" + name, data);
@@ -77,9 +87,56 @@ execFileSync(
   ],
   { env: { ...process.env, NODE_PATH: resolve("local/node_modules") } },
 );
+// Retain full license texts alongside esbuild's per-module notices.
+const noticeFile = "app.js.LEGAL.txt";
+const notices = [readFileSync(resolve(dist, noticeFile), "utf8")];
+for (const name of [
+  "react",
+  "react-dom",
+  "scheduler",
+  "three",
+  "lucide-react",
+]) {
+  notices.push(
+    name +
+      "\n" +
+      readFileSync(resolve("local/node_modules", name, "LICENSE"), "utf8"),
+  );
+}
+write(noticeFile, notices.join("\n\n"));
 const file = "delivery/harvexi-review.zip";
-if (existsSync(file)) rmSync(file);
-execFileSync("zip", ["-q", "-r", "-X", "../harvexi-review.zip", "."], {
-  cwd: dist,
-});
+// Keep the approved archive reproducible. Do not depend on local time,
+// the build machine's umask, or the order returned by the filesystem.
+const entries = readdirSync(dist, { recursive: true })
+  .filter((path) => {
+    const item = lstatSync(resolve(dist, path));
+    assert(item.isDirectory() || item.isFile(), "Unexpected file type");
+    return item.isFile();
+  })
+  .sort();
+assert.equal(entries.length, 28);
+const epoch = new Date("2000-01-01T00:00:00Z");
+for (const path of entries) {
+  const target = resolve(dist, path);
+  chmodSync(target, 0o644);
+  utimesSync(target, epoch, epoch);
+}
+const pending = "harvexi-review-" + process.pid + ".zip";
+const temporary = resolve("delivery", pending);
+assert(!existsSync(temporary), "Unfinished archive already exists");
+try {
+  execFileSync("zip", ["-q", "-X", "../" + pending, "-@"], {
+    cwd: dist,
+    input: entries.join("\n") + "\n",
+    env: { ...process.env, TZ: "UTC", ZIPOPT: "" },
+  });
+  execFileSync("unzip", ["-tq", temporary]);
+  renameSync(temporary, file);
+} finally {
+  rmSync(temporary, { force: true });
+}
 console.log(file, statSync(file).size, "bytes · demo only");
+console.log(
+  "SHA-256",
+  createHash("sha256").update(readFileSync(file)).digest("hex"),
+);

@@ -59,9 +59,9 @@ const text = {
   SAVI: ["الغطاء المصحح للتربة", "Soil-adjusted vegetation"],
   MSAVI2: ["الغطاء المعدّل للتربة", "Modified soil adjustment"],
 };
-function Logo() {
+function Logo({ ar }) {
   return (
-    <a href="/" className="logo" dir="ltr">
+    <a href={ar ? "/?lang=ar" : "/?lang=en"} className="logo" dir="ltr">
       <img width="32" src="/mark.svg" alt="" />
       <span>
         HARVE<em>XI</em>
@@ -100,6 +100,8 @@ function View({
   const holder = useRef(),
     drag = useRef();
   const [surface, image] = useState(null);
+  const [unavailable, setUnavailable] = useState(false);
+  const [retry, setRetry] = useState(0);
   const layer = scene.layers[idx];
   const raw = useMemo(
     () =>
@@ -113,6 +115,10 @@ function View({
     let cancel = false;
     const img = new Image();
     image(null);
+    setUnavailable(false);
+    img.onerror = () => {
+      if (!cancel) setUnavailable(true);
+    };
     img.onload = () => {
       if (cancel) return;
       const cvs = document.createElement("canvas");
@@ -166,7 +172,7 @@ function View({
     return () => {
       cancel = true;
     };
-  }, [f, scene, idx, opacity, point, base]);
+  }, [f, scene, idx, opacity, point, base, retry]);
   const v = point
     ? raw[
         Math.floor((point.v - layer.y0) / layer.step) * layer.w +
@@ -223,7 +229,19 @@ function View({
       onPointerUp={pick}
       onPointerCancel={() => (drag.current = null)}
     >
-      {!surface ? (
+      {unavailable ? (
+        <div role="alert" className="image-error" dir={ar ? "rtl" : "ltr"}>
+          {ar
+            ? "تعذّر تحميل صورة هذا التاريخ."
+            : "This image could not be loaded."}
+          <button
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={() => setRetry((n) => n + 1)}
+          >
+            {ar ? "أعد المحاولة" : "Try again"}
+          </button>
+        </div>
+      ) : !surface ? (
         <div className="loading">…</div>
       ) : three ? (
         <Terrain surface={surface} field={f} boost={boost} onFailure={fail} />
@@ -237,7 +255,7 @@ function View({
       <span className="stamp">
         {source(scene)}　{scene.date} · {base ? "RGB" : idx}
       </span>
-      {!three && point && !base && (
+      {surface && !three && point && !base && (
         <span
           className="pin"
           style={{ left: left + point.u * scale, top: top + point.v * scale }}
@@ -329,7 +347,12 @@ function Monitor({ ar, switchLang }) {
     const key = e.target.value;
     load([]);
     select(key);
-    history.replaceState({}, "", withFieldId("/dashboard/fields/map", key));
+    const path = "/dashboard/fields/map" + (archive ? "/" : "");
+    history.replaceState(
+      {},
+      "",
+      withFieldId(path + "?lang=" + (ar ? "ar" : "en"), key),
+    );
     move(null);
     write("");
     center();
@@ -344,9 +367,11 @@ function Monitor({ ar, switchLang }) {
   if (!f || !scene)
     return (
       <div className="boot">
-        <Logo />
+        <Logo ar={ar} />
         {err || t("تحميل الأرصاد…", "Loading observations…")}
-        <a href="/dashboard/fields/map">{t("إعادة التحميل", "Reload")}</a>
+        <a href={location.pathname + location.search}>
+          {t("إعادة التحميل", "Reload")}
+        </a>
       </div>
     );
   const d = scene.layers[idx],
@@ -409,7 +434,7 @@ function Monitor({ ar, switchLang }) {
   return (
     <div className="monitor">
       <header>
-        <Logo />
+        <Logo ar={ar} />
         <span className="pageTitle">
           {t("مراقبة الحقول", "Field monitoring")}
         </span>
@@ -428,8 +453,8 @@ function Monitor({ ar, switchLang }) {
         <span className="local">
           {t(
             archive
-              ? "عرض للقراءة فقط · حدود تقريبية"
-              : "حفظ محلي · حدود تقريبية",
+              ? "عينة للقراءة فقط · حدود تقريبية"
+              : "عينة بحفظ محلي · حدود تقريبية",
             archive
               ? "Read only · Sample boundaries"
               : "Local save · Sample boundaries",
@@ -504,7 +529,7 @@ function Monitor({ ar, switchLang }) {
               <select
                 value={boost}
                 onChange={(e) => height(+e.target.value)}
-                aria-label="Vertical scale"
+                aria-label={t("المبالغة الرأسية", "Vertical scale")}
               >
                 <option value="1">1×</option>
                 <option value="12">12×</option>
@@ -820,7 +845,7 @@ function Monitor({ ar, switchLang }) {
                   <br />
                   Copernicus DEM GLO-30
                 </p>
-                <a href="/sources.html">
+                <a href={ar ? "/sources.html" : "/sources.html#en"}>
                   {t("المنهجية وحقوق الاستخدام", "Data credits")}
                 </a>
               </>
@@ -844,20 +869,27 @@ function Monitor({ ar, switchLang }) {
   );
 }
 export default function PublicMonitor() {
-  const [ar, lang] = useState(true),
-    [start, setStart] = useState(false);
-  useEffect(() => {
-    setStart(location.pathname.includes("/dashboard"));
-    lang(!location.search.includes("lang=en"));
-  }, []);
+  const [ar, lang] = useState(
+    () => new URLSearchParams(location.search).get("lang") !== "en",
+  );
+  const start = location.pathname.startsWith("/dashboard/");
+  const switchLanguage = () => {
+    const next = new URL(location.href);
+    next.searchParams.set("lang", ar ? "en" : "ar");
+    history.replaceState({}, "", next);
+    lang(!ar);
+  };
   useEffect(() => {
     document.documentElement.lang = ar ? "ar" : "en";
     document.documentElement.dir = ar ? "rtl" : "ltr";
+    document.title = ar
+      ? "Harvexi · مراقبة الحقول"
+      : "Harvexi · Field monitoring";
   }, [ar]);
   return start ? (
-    <Monitor ar={ar} switchLang={() => lang(!ar)} />
+    <Monitor ar={ar} switchLang={switchLanguage} />
   ) : (
-    <Story ar={ar} toggle={() => lang(!ar)} />
+    <Story ar={ar} toggle={switchLanguage} />
   );
 }
 function Story({ ar, toggle }) {
@@ -955,7 +987,7 @@ function Story({ ar, toggle }) {
   return (
     <div className="story" id="top">
       <header>
-        <Logo />
+        <Logo ar={ar} />
         <div
           className={"links " + (open ? "expanded" : "")}
           onClick={() => menu(false)}
@@ -1191,14 +1223,16 @@ function Story({ ar, toggle }) {
         </div>
       </section>
       <footer>
-        <Logo />
+        <Logo ar={ar} />
         <small>
           {t(
             "المجسّمات توضيحية. الخريطة تعرض صورًا مؤرّخة بحدود تجريبية.",
             "Concept illustrations. The map uses dated imagery and sample boundaries.",
           )}
         </small>
-        <a href="/sources.html">{t("دليل قراءة الخريطة", "Map guide")}</a>
+        <a href={ar ? "/sources.html" : "/sources.html#en"}>
+          {t("دليل قراءة الخريطة", "Map guide")}
+        </a>
       </footer>
     </div>
   );

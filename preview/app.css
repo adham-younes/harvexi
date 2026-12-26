@@ -534,9 +534,23 @@ textarea {
   .monitor header button {
     padding: 0 2px;
   }
-  .pageTitle,
-  .local {
+  .pageTitle {
     display: none;
+  }
+  .monitor header {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: 6px;
+  }
+  .monitor .local {
+    order: 4;
+    width: 100%;
+    max-width: none;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #b8d8ca;
   }
   .monitor select {
     font-size: 12px;
@@ -593,7 +607,7 @@ textarea {
     font-size: 9px;
   }
   .scale {
-    bottom: 10px;
+    bottom: 24px;
     left: 8px;
   }
   .stamp {
@@ -1257,5 +1271,31 @@ button:focus-visible {
   }
   .gallery button:before {
     transition: none;
+  }
+}
+
+.image-error {
+  position: absolute;
+  inset: 25% 8%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #fff;
+  gap: 8px;
+}
+.image-error button {
+  color: var(--accent);
+  border: 1px solid currentColor;
+}
+@media (max-width: 365px) {
+  .monitor header {
+    padding-inline: 6px;
+    gap: 0 4px;
+  }
+  .monitor .toolbar {
+    flex-wrap: wrap;
+  }
+  .monitor .logo {
+    padding-inline: 0;
   }
 }

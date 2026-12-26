@@ -20,6 +20,9 @@ export NEXT_TELEMETRY_DISABLED=1
 case "$mode" in
   setup|test)
     node cloud/settings.mjs
+    if [[ "$mode" == setup ]]; then
+      python3 cloud/skills.py --restore
+    fi
     cd web
     if [[ "$mode" == setup ]]; then npm ci --ignore-scripts --no-audit --no-fund; fi
     exec npm test

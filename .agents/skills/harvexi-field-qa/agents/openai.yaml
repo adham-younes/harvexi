@@ -1,0 +1,3 @@
+interface:
+  display_name: "Harvexi Field QA"
+  short_description: "Verify public imagery and spectral readings offline"

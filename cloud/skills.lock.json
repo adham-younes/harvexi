@@ -1,0 +1,227 @@
+{
+  "anti-slop-writing": {
+    "path": "skills/anti-slop-writing",
+    "ref": "262db2d1e387de148a17bff9b39f3144915b0acb",
+    "repo": "adewale/anti-slop-writing",
+    "sha256": "f5b2699106996340eb2f80e550101c4f4af9b3f3a25e15eb9a37432894ee2743"
+  },
+  "arabic-copywriter": {
+    "path": ".",
+    "ref": "c19416051b112f1e6618c43cb232db04d17d3195",
+    "repo": "AIX-store/skill-arabic-copywriter",
+    "sha256": "dd6cc3679e9155b299a418dfcf49292a3f0cd56ecc8bd205920e0a619957152c"
+  },
+  "beachhead-segment": {
+    "path": "pm-go-to-market/skills/beachhead-segment",
+    "ref": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+    "repo": "phuryn/pm-skills",
+    "sha256": "72fcc7cbdd2d7df8067253d77ea5f3d9adb184f883d729f4a0fae0796ff977e2"
+  },
+  "climate-data-download": {
+    "path": ".agents/skills/climate-data-download",
+    "ref": "97aae5103ef7c3e47c8f69d99f26c2746073ef33",
+    "repo": "CGIAR-Climate-Data-Hub/skills",
+    "sha256": "9969ef61bf30d7905953bb7b807cea18b0d98876cc3b2279c89f05cf8c2ce843",
+    "upstream_sha256": "d49e628f69f3670d65ca677ffec3c186428d7b7a83e6f0627486937bc6c1168b"
+  },
+  "cloud-native-remote-sensing": {
+    "path": "skills/cloud-native-remote-sensing",
+    "ref": "7eecfa2abe89ebf27ee6ae154fa4f8883dbaa4a1",
+    "repo": "spatialthoughts/spatialthoughts-ai-skills",
+    "restore": true,
+    "sha256": "82d766db91a98c50d96d740d8259a53a3bb8a0c502ce3632115f4fe616ff5f02"
+  },
+  "copywriting": {
+    "path": "skills/copywriting",
+    "ref": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "repo": "coreyhaines31/marketingskills",
+    "sha256": "8c69097a081eb85c9596044c2c200c9b117bf9f1620659f568c499a4db3dbdc6"
+  },
+  "create-cog": {
+    "path": "skills/create-cog",
+    "ref": "7eecfa2abe89ebf27ee6ae154fa4f8883dbaa4a1",
+    "repo": "spatialthoughts/spatialthoughts-ai-skills",
+    "restore": true,
+    "sha256": "640880f2e23bf2fb4d9c23aba382fec0444ebb631f6743a6d63902ab6ca84baa"
+  },
+  "design-postgis-tables": {
+    "path": "skills/design-postgis-tables",
+    "ref": "973ba41773a676669857252c3d84e650e66fcf4b",
+    "repo": "timescale/pg-aiguide",
+    "sha256": "44c75e2b9a8313e65061c1dc61118411fac884cf6798e3a74b3803ab54970180"
+  },
+  "ds-inspection": {
+    "path": "skills/design-systems/ds-inspection",
+    "ref": "1b757ff0ac1f5f34530702ddc73c059f7f329524",
+    "repo": "bradfrost/skills",
+    "sha256": "ea7b7b9d3261f1537b8fe44b0a49add941ecde88365724380d76b6118c901822"
+  },
+  "ds-token-architecture": {
+    "path": "skills/design-systems/ds-token-architecture",
+    "ref": "1b757ff0ac1f5f34530702ddc73c059f7f329524",
+    "repo": "bradfrost/skills",
+    "sha256": "19ab7ebd3104a12a08dc8eeb441d5b5d5c3228df640a69d63e5c5d39243cc0d7"
+  },
+  "eumdac": {
+    "path": "skills/eumdac",
+    "ref": "3617ce1eca35aba48cd22a392d9e78682bb1350a",
+    "repo": "eumetsat/skills",
+    "sha256": "45967781e7235a42d5d650f60c7c6190f9aee9592d31015c66c1b391a2b8325c"
+  },
+  "geomaster": {
+    "path": "skills/geomaster",
+    "ref": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "sha256": "f8ae24c7b1e89adefb2d243f526102225fede4b34d1bf6ea42edcb9398429230"
+  },
+  "geospatial-cube-processor": {
+    "path": ".agents/skills/geospatial-cube-processor",
+    "ref": "97aae5103ef7c3e47c8f69d99f26c2746073ef33",
+    "repo": "CGIAR-Climate-Data-Hub/skills",
+    "sha256": "d453789d5dcb5194fe675a3f116acf00ea080bd0bd9d4da6abe102219ea79a38"
+  },
+  "gtm-strategy": {
+    "path": "pm-go-to-market/skills/gtm-strategy",
+    "ref": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+    "repo": "phuryn/pm-skills",
+    "sha256": "a86828bbb4e229daf51df1b74e285fdf663319c4bb5e47d4625c761e897939d1"
+  },
+  "harvexi-field-qa": {
+    "path": "harvexi-field-qa",
+    "ref": "local-1",
+    "repo": null,
+    "sha256": "d639a148a7c60e40ab8adc2ab6d229d856c48f963ab6ff38c6922b8441977d9f"
+  },
+  "impeccable": {
+    "path": ".agents/skills/impeccable",
+    "ref": "a80f04681feabc9dc5da8b0658a6abe35dc14d3d",
+    "repo": "pbakaus/impeccable",
+    "sha256": "77550fc8f2a6ecd6cefd84c64206a7aea14d84de414633f2845d5f5f6603728c"
+  },
+  "interview-script": {
+    "path": "pm-product-discovery/skills/interview-script",
+    "ref": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+    "repo": "phuryn/pm-skills",
+    "sha256": "33a27b8bba71f31cf28cdb29266dfa4db15aa68d07ca4c3022088d0e225ee59e"
+  },
+  "launch": {
+    "path": "skills/launch",
+    "ref": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "repo": "coreyhaines31/marketingskills",
+    "sha256": "673f2e30c87437542fa4233fdbf6cc6ea7d5a41407a78d7ca6753b3c8e7b5e82"
+  },
+  "mapbox-cartography": {
+    "path": "skills/mapbox-cartography",
+    "ref": "e0cc1e11dcfa503235cb3b543993e06c98870fa1",
+    "repo": "mapbox/mapbox-agent-skills",
+    "sha256": "deb1abf581b34790040ca56c04beec4a6a592b937000f1b8f835a961a16ad755"
+  },
+  "mapbox-style-quality": {
+    "path": "skills/mapbox-style-quality",
+    "ref": "e0cc1e11dcfa503235cb3b543993e06c98870fa1",
+    "repo": "mapbox/mapbox-agent-skills",
+    "sha256": "2cea0539f54f57bcf68ef39f08530b68291ce6e2ccd11d52b91c187ca3712af7"
+  },
+  "mapbox-web-integration-patterns": {
+    "path": "skills/mapbox-web-integration-patterns",
+    "ref": "e0cc1e11dcfa503235cb3b543993e06c98870fa1",
+    "repo": "mapbox/mapbox-agent-skills",
+    "sha256": "b7d31b0b460cadd58e5706751f9ae003d0fb1b560c9269d5287c5529987a2982"
+  },
+  "mapbox-web-performance-patterns": {
+    "path": "skills/mapbox-web-performance-patterns",
+    "ref": "e0cc1e11dcfa503235cb3b543993e06c98870fa1",
+    "repo": "mapbox/mapbox-agent-skills",
+    "sha256": "c1b91937e2b3a9eea9954993aa7a116658f9882efb4de9fa4afbd16b91af58a3"
+  },
+  "mission-analysis-specialist": {
+    "path": "skills/mission-analysis-specialist",
+    "ref": "6a071547f420b91c414fe7fc45ff0f6a1bc0d655",
+    "repo": "LunCoSim/space-engineering-skills",
+    "sha256": "18dba6b9d98b26dfbd3266a46bd71ce0e394b9bb685fe3a089e717f1cb210342"
+  },
+  "pricing-strategy": {
+    "path": "pm-product-strategy/skills/pricing-strategy",
+    "ref": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+    "repo": "phuryn/pm-skills",
+    "sha256": "4f74c2eace4204eb0c1796e10f7df9e5fbf0835063948e9ecde982f74eb3ecb8"
+  },
+  "product-marketing": {
+    "path": "skills/product-marketing",
+    "ref": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "repo": "coreyhaines31/marketingskills",
+    "sha256": "a4dbd5158f6f49f7dccffd358a44a6e82f5eaa893b25444ff136b5c04330552b"
+  },
+  "scientific-critical-thinking": {
+    "path": "skills/scientific-critical-thinking",
+    "ref": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "sha256": "3213c64d92aa6d0f64ba1d18c825037ea634155e76a003f5cec4be5203395198"
+  },
+  "scientific-writing": {
+    "path": "skills/scientific-writing",
+    "ref": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "sha256": "e78c75a3c5ec04249aeffdd0e2b73381916c0e53a445678c168d72bce31d3ca8"
+  },
+  "search-stac": {
+    "path": "skills/search-stac",
+    "ref": "a203446cb997cd1dbf054918b1021a6040b69824",
+    "repo": "isaaccorley/geospatial-skills",
+    "sha256": "664512c0111b266f1d843babae6cdb89c07d6b5f45c15d613268f7d7d2f1f755"
+  },
+  "soil-data-download": {
+    "path": ".agents/skills/soil-data-download",
+    "ref": "97aae5103ef7c3e47c8f69d99f26c2746073ef33",
+    "repo": "CGIAR-Climate-Data-Hub/skills",
+    "sha256": "a0ee225c9d34a643dac2b316f7e5ea56ca5d1edd3fe8bc6745de2402cf8dd827"
+  },
+  "spatial-crop-modeler": {
+    "path": ".agents/skills/spatial-crop-modeler",
+    "ref": "97aae5103ef7c3e47c8f69d99f26c2746073ef33",
+    "repo": "CGIAR-Climate-Data-Hub/skills",
+    "sha256": "87b1f0b3f0d8f1d9eecc10d88fc7489402c8f89ed237c8ead42b130c2595ece0"
+  },
+  "storytelling": {
+    "path": ".",
+    "ref": "ea92922c9e0ee77bd9539a17ce4cc818f371c0be",
+    "repo": "lazyfoxjumps/storytelling-skill",
+    "sha256": "544fa2bdc41d633852d132034a5ed9a59c1d78bcc53e537a6a50e318fd7dc361"
+  },
+  "supabase": {
+    "path": "skills/supabase",
+    "ref": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+    "repo": "supabase/agent-skills",
+    "sha256": "a5f461e428839907c2bf03bb5adfd5f7642ecf2105644ae00b0a90f73e55175b"
+  },
+  "supabase-postgres-best-practices": {
+    "path": "skills/supabase-postgres-best-practices",
+    "ref": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+    "repo": "supabase/agent-skills",
+    "sha256": "d91704aad316b865a244ff5f1c98d5cec9756eb53d80e2b6c71d8470575224a3"
+  },
+  "systematic-debugging": {
+    "path": "skills/systematic-debugging",
+    "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "repo": "obra/superpowers",
+    "sha256": "985b3af332be9081f8e92e961df90edbde3d5acaa46c58de60719e518323506f"
+  },
+  "ux-araby": {
+    "path": ".",
+    "ref": "359e2c3f98a0ad93310d9dd693b6572ab9ed93de",
+    "repo": "abadLife/ux-araby",
+    "sha256": "adc65f3cc30bf8fcd32026179a947f5ac29dd33429bb69622f37403852af0bd8"
+  },
+  "vercel-composition-patterns": {
+    "path": "skills/composition-patterns",
+    "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "repo": "vercel-labs/agent-skills",
+    "sha256": "696ccf2041f1086de5f0f3d0549e05260f2893dcc9edbdc0a9dacdd13607b2f4"
+  },
+  "vercel-react-best-practices": {
+    "path": "skills/react-best-practices",
+    "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "repo": "vercel-labs/agent-skills",
+    "sha256": "f1483bb162655d230068500396ae564963ac2d78173cfed5b00dcd8141581fa2"
+  }
+}

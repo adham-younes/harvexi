@@ -1,0 +1,23 @@
+{
+  "skill_name": "storytelling",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Rewrite this in storytelling format for a general reader with no medical background:\n\n\"The patient presents with Stage II hypertensive nephrosclerosis, evidenced by persistent proteinuria (>300mg/dL), elevated serum creatinine (2.1 mg/dL), and reduced GFR (42 mL/min/1.73m²). Renal biopsy demonstrates arteriolar hyalinosis and focal segmental glomerulosclerosis. Antihypertensive therapy with ACE inhibitors is indicated to reduce intraglomerular pressure and slow progression to ESRD. Dietary sodium restriction (<2g/day) and phosphate management are adjunct recommendations.\"",
+      "expected_output": "Warm, personal narrative prose explaining kidney damage from high blood pressure in everyday terms, without unexplained medical jargon. Uses 'you' to address the reader directly.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Turn this into storytelling format for someone who doesn't follow financial markets:\n\n\"Portfolio allocation reflects a risk-adjusted tilt toward duration-sensitive fixed income instruments given the current inverted yield curve environment. Overweight positioning in IG corporate bonds (BBB/A-rated) relative to benchmark is offset by an underweight in high-yield credit to mitigate spread widening risk. Equity exposure is concentrated in defensive sectors (utilities, consumer staples) with reduced beta to manage drawdown risk amid elevated macro uncertainty. Cash drag is maintained at 8% as dry powder for opportunistic reallocation during volatility events.\"",
+      "expected_output": "Plain-language narrative prose explaining the portfolio strategy using everyday analogies, without bullet points or unexplained financial jargon.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Rewrite this astrological reading section in storytelling format for someone who is curious but has zero astrology knowledge. The intended reader is a 30-year-old woman going through a career transition:\n\n\"Natal Saturn in Capricorn conjunct MC (orb 2°) in the 10th house indicates a strong vocational drive tempered by themes of delayed gratification, authority, and earned mastery. Transiting Pluto conjunct this Saturn (exact March 2026) signals a Plutonian dissolution of the existing career structure, forcing a confrontation with ambition, power dynamics, and the nature of public identity. This transit correlates with enforced restructuring or voluntary reinvention of professional life. The nodal axis (North Node Aries/South Node Libra) squares natal Saturn, indicating tension between autonomous self-determination and relational dependency in career choices.\"",
+      "expected_output": "Flowing narrative addressed directly to the reader explaining the career-related astrological patterns in human, relatable language with no unexplained jargon.",
+      "files": []
+    }
+  ]
+}

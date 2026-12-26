@@ -101,3 +101,11 @@
 !/cloud/harvexi.json
 !/cloud/settings.mjs
 !/cloud/web.sh
+!/cloud/skills.py
+!/cloud/skills.lock.json
+!/cloud/geo-requirements.lock
+!/cloud/licenses/
+/cloud/licenses/*
+!/cloud/licenses/*.txt
+!/cloud/licenses/README.md
+!/.gitattributes

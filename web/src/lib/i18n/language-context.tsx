@@ -91,8 +91,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, [language, setLanguage])
 
   useEffect(() => {
-    let stored: string | null = null
-    try { stored = localStorage.getItem(STORAGE_KEY) } catch {}
+    let stored: string | null = new URLSearchParams(window.location.search).get("lang")
+    if (stored !== "ar" && stored !== "en") {
+      try { stored = localStorage.getItem(STORAGE_KEY) } catch {}
+    } else {
+      try { localStorage.setItem(STORAGE_KEY, stored) } catch {}
+    }
     if (stored !== "ar" && stored !== "en") {
       try {
         stored = document.cookie.match(/(?:^|; *)adham-agritech-language=(ar|en)(?:;|$)/)?.[1] ?? null

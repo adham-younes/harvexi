@@ -92,11 +92,11 @@ const nextConfig = {
       {source:'/register',destination:'/auth/signup',permanent:false},
       {source:'/access',has:[{type:'query', key:'create', value:'1'}],destination:'/auth/signup',permanent:false},
       {source:'/access',destination:'/auth/login',permanent:false},
-      {source:'/map',destination:'/dashboard/fields#field-map',permanent:false},
+      {source:'/dashboard/fields/map',has:[{type:'query',key:'atlas',value:'1'}],missing:[{type:'query',key:'field_id'}],destination:'/map?atlas=1',permanent:false},
       {
         source: '/atlas',
-        destination: '/dashboard/fields',
-        permanent: true,
+        destination: '/map?atlas=1',
+        permanent: false,
       },
       {
         source: '/dashboard/satellite/observations',

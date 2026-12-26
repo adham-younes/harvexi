@@ -2,9 +2,9 @@ import { useLanguageContext } from "@/lib/i18n/language-context"
 
 const en = {
   login: "Sign in", signingIn: "Signing in…",
-  loginIntro: "Use your email and password to open your farm dashboard.",
+  loginIntro: "Already use Adham AgriTech? Sign in with the same email and password to access your fields.",
   email: "Email address", password: "Password", forgot: "Forgot your password?",
-  noAccount: "New to Adham AgriTech?", join: "Create an account",
+  noAccount: "New to Harvexi?", join: "Create an account",
   signupIntro: "Enter your details to create your farm account.",
   fullName: "Full name", nameExample: "Alex Morgan", phone: "Phone including international calling code (optional)",
   role: "Account type", farmer: "Farmer", engineer: "Agricultural engineer", manager: "Manager",
@@ -35,7 +35,7 @@ const en = {
 }
 const ar: typeof en = {
   login: "تسجيل الدخول", signingIn: "جارٍ تسجيل الدخول…",
-  loginIntro: "أدخل بريدك الإلكتروني وكلمة المرور للوصول إلى لوحة تحكم مزرعتك.",
+  loginIntro: "إذا كنت تستخدم منصة أدهم الزراعية، سجّل الدخول بالبريد وكلمة المرور نفسيهما للوصول إلى حقولك.",
   email: "البريد الإلكتروني", password: "كلمة المرور", forgot: "نسيت كلمة المرور؟",
   noAccount: "ليس لديك حساب؟", join: "إنشاء حساب جديد",
   signupIntro: "أدخل بياناتك لإنشاء حسابك على المنصة.",

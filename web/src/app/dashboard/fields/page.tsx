@@ -69,7 +69,7 @@ function FieldList({ farmId }: { farmId: string | null }) {
         <h1 className="text-3xl font-bold">{ar ? "الحقول" : "Fields"}</h1>
         <Button asChild><Link href={newField}><Plus aria-hidden="true" />{ar ? "أضف حقلًا" : "Add a field"}</Link></Button>
       </header>
-      {fields.length > 0 && <WorkspaceFieldMap fields={fields} lang={lang} />}
+      {!loading && <WorkspaceFieldMap fields={fields} lang={lang} />}
       {loading ? (
         <div className="flex items-center justify-center py-12">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />

@@ -91,7 +91,7 @@
     "platform": "البنية والمنصة"
   },
   "branding": {
-    "name": "Adham AgriTech",
+    "name": "Harvexi",
     "tagline": "منصة الزراعة الذكية"
   },
   "landing": {
@@ -169,7 +169,7 @@
   },
   "dashboard": {
     "title": "لوحة التحكم الرئيسية",
-    "welcome_message": "مرحباً بك في منصة Adham AgriTech",
+    "welcome_message": "مرحباً بك في منصة Harvexi",
     "overview": "نظرة عامة",
     "quick_actions": "إجراءات سريعة",
     "recent_activity": "النشاط الأخير",
@@ -321,7 +321,7 @@
   },
   "ai_assistant": {
     "title": "المساعد الذكي",
-    "subtitle": "اطرح أي سؤال حول عملياتك وتحليلات منصة أدهم",
+    "subtitle": "اطرح أي سؤال حول عملياتك وتحليلات منصة Harvexi",
     "placeholder": "اكتب سؤالك هنا...",
     "examples_title": "أمثلة على الأسئلة:",
     "example1": "ما قراءات الطقس وسجلات المحصول التي تساعدني في اختيار موعد زراعة القمح؟",
@@ -352,11 +352,11 @@
     }
   },
   "smart_companion": {
-    "title": "Adham AgriTech Eng",
+    "title": "Harvexi",
     "launcher_label": "افتح المساعد الزراعي",
-    "welcome": "مرحبًا! أنا Adham AgriTech Eng، المساعد الزراعي التشغيلي لمنصة أدهم. اسألني عن الحقول، الري، مؤشرات NDVI، أو كيفية تفسير القراءات.",
+    "welcome": "مرحبًا! أنا Harvexi، المساعد الزراعي التشغيلي لمنصة Harvexi. اسألني عن الحقول، الري، مؤشرات NDVI، أو كيفية تفسير القراءات.",
     "placeholder": "اكتب سؤالك حول الحقول أو الري أو مؤشرات NDVI أو أي جزء في المنصة...",
-    "agent_name": "Adham AgriTech Eng",
+    "agent_name": "Harvexi",
     "examples": {
       "operations": "ما المهام الجارية على المزارع الآن؟",
       "alerts": "اشرح آخر تنبيه للري.",

@@ -1,0 +1,72 @@
+.hvExplorer {
+  --mint:#51efb4; --line:#23332e; --dim:#adbdb6; --ink:#060c0b;
+  background:#010403; color:#f3faf6; min-height:100svh; font-size:14px;
+  font-variant-numeric:tabular-nums;
+}
+.hvExplorer header,.hvExplorer .hvRow,.hvExplorer .hvPrimary,.hvExplorer .hvLogo,
+.hvExplorer h1,.hvExplorer .hvRow a,.hvValue,.hvValue span,.hvWorld {display:flex;align-items:center;gap:10px}
+.hvExplorer header{height:66px;padding:0 24px;border-bottom:1px solid var(--line);background:black;gap:20px}
+.hvExplorer .hvLogo{font-size:24px;letter-spacing:-1px;font-weight:600;gap:6px}
+.hvCaption{padding-inline-start:20px;color:var(--dim);border-inline-start:1px solid var(--line)}
+.hvExplorer button,.hvExplorer select{cursor:pointer}
+.hvExplorer :is(a,button,select,input):focus-visible{outline:2px solid white;outline-offset:2px}
+.hvExplorer .lang{margin-inline-start:auto;min-height:42px;min-width:40px}
+.hvExplorer .hvPrimary{padding:10px 18px;min-height:42px;background:var(--mint);color:#011f14;border-radius:9px;font-weight:600;justify-content:center;white-space:nowrap}
+.hvExplorer .hvPrimary:hover{background:#a5ffda}
+.hvBody{display:grid;position:relative;height:calc(100dvh - 66px);min-height:510px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.hvBody.archive{grid-template-columns:clamp(305px,24vw,360px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.hvCanvas{isolation:isolate;position:relative;min-width:0}
+.archive .hvCanvas{grid-column:2;grid-row:1}
+.hvCanvas .referenceMap{position:absolute;inset:0;background:#060f12;z-index:0}
+.hvCanvas .leaflet-control-zoom,.hvCanvas .hvFit {border:0;border-radius:8px;overflow:hidden;box-shadow:0 1px 6px #0004}
+.hvCanvas .leaflet-control-zoom a,.hvCanvas .hvFit{color:white;width:40px;height:40px;display:grid;place-items:center;background:#08110ff0;border-color:#34423f}
+.hvCanvas .leaflet-control-zoom a:hover,.hvCanvas .hvFit:hover {color:var(--mint);background:black}
+.hvCanvas .hvFit{position:absolute;top:98px;left:10px;z-index:2}
+.hvCanvas .map-credits-links .leaflet-control-attribution{background:#08100edd;color:white;font-size:10px}
+.hvCanvas .leaflet-control-scale-line{color:white;background:#07141099;text-shadow:none;border-color:#fff}
+.hvCanvas .mapNotice{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:10px;background:black;z-index:999}
+.hvCanvas .mapNotice button{margin-inline-start:8px;color:var(--mint)}
+.hvWorld{position:absolute;inset:auto 50% 45px auto;transform:translateX(50%);max-width:94%;width:max-content;padding:16px 20px;gap:24px;background:#06100ef5;border:1px solid #ffffff2e;border-radius:15px;box-shadow:0 14px 46px #0006}
+.hvWorld p,.hvExplorer small,.hvExplorer section p,.ticks{color:var(--dim);font-size:13px;line-height:1.65}
+.hvExplorer h1{font-size:17px;font-weight:600}
+.hvExplorer .hvRow{justify-content:space-between;flex-wrap:wrap}
+.hvExplorer .hvRow a,.hvExplorer .hvAccount,.hvExplorer h1 svg{color:var(--mint)}
+.hvExplorer aside{grid-column:1;grid-row:1/-1;display:flex;flex-direction:column;gap:19px;padding:23px;min-width:0;overflow:auto;background:var(--ink);border-inline-end:1px solid var(--line)}
+.hvExplorer select{width:100%;padding:10px 13px;border-radius:8px;border:1px solid #35453f;background:#101b17;min-height:44px}
+.hvOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.hvOptions button,.hvDates button{border-radius:7px;background:#101a17;border:1px solid transparent;font-weight:500;min-height:41px;font-size:13px}
+.hvExplorer button[aria-pressed=true]{color:var(--mint);background:#10332a;border-color:#287558}
+.hvExplorer button:hover{color:var(--mint);border-color:#3d8569}
+.hvExplorer section{border-block:1px solid var(--line);padding:18px 0;display:grid;gap:12px}
+.hvExplorer .hvValue{font-weight:500;font-size:46px;line-height:1.15;letter-spacing:-1.8px;justify-content:space-between}
+.hvValue span{font-size:15px;gap:4px;letter-spacing:0;color:var(--mint)}
+.hvValue .down{color:#ffb591}
+.hvLegend{border-radius:4px;height:6px;margin-top:7px}
+.hvExplorer .ticks{margin-top:-8px;font-size:11px}
+.hvExplorer input[type=range]{min-width:40px;flex:1;max-width:60%;accent-color:var(--mint)}
+.hvExplorer .hvAccount{display:block;border-radius:8px;padding:11px;border:1px solid #286249;text-align:center;margin-top:auto}
+.hvTimeline{grid-column:2;grid-row:2;min-width:0;padding:12px 22px 16px;background:#070e0c;border-top:1px solid var(--line)}
+.hvDates{position:relative;display:flex;gap:5px;margin-top:10px;overflow-x:auto;scrollbar-width:thin}
+.hvDates button{position:relative;isolation:isolate;flex:1;min-width:73px;overflow:hidden;height:54px;white-space:nowrap;font-size:12px}
+.hvDates button span{position:absolute;inset:auto 0 0;z-index:-1;background:linear-gradient(#55e8ab24,#55e8ab06);border-top:1px solid #54bd9280}
+.hvDates button[aria-pressed=true] span{border-color:var(--mint)}
+@media(max-width:850px){
+ .hvExplorer header{height:58px;gap:9px;padding:0 12px}
+ .hvExplorer .hvLogo{font-size:20px}
+ .hvExplorer .hvLogo img{width:26px}
+ .hvExplorer .hvPrimary{padding:9px 13px;font-size:13px}
+ .hvCaption{display:none}
+ .hvBody{height:calc(100dvh - 58px);min-height:400px}
+ .hvWorld{width:calc(100% - 26px);max-width:470px;flex-direction:column;align-items:stretch;gap:12px;padding:15px;bottom:40px}
+ .hvBody.archive{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(355px,52dvh,600px) auto auto;height:auto}
+ .archive .hvCanvas{grid-column:1;grid-row:1}
+ .hvExplorer aside{grid-column:1;grid-row:3;padding:16px;gap:13px;overflow:visible}
+ .hvTimeline{grid-column:1;grid-row:2;padding:10px 12px}
+ .hvDates{margin-top:6px}
+ .hvDates button{height:42px}
+ .hvExplorer .hvValue{font-size:36px}
+ .hvExplorer section{gap:9px}
+ .hvExplorer aside small{font-size:12px}
+ .hvCanvas .map-credits-links .leaflet-control-attribution{font-size:9px}
+}
+

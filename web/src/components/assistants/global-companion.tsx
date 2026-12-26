@@ -1,5 +1,6 @@
 "use client"
 
+import { usePathname } from "next/navigation"
 import dynamic from "next/dynamic"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { MessageCircle } from "lucide-react"
@@ -9,6 +10,7 @@ import { useTranslation } from "@/lib/i18n/use-language"
 const Companion = dynamic(() => import("./companion-panel"), { ssr: false })
 
 export function GlobalCompanion() {
+  const pathname = usePathname()
   const { language, t } = useTranslation()
   const [openedOnce, setOpenedOnce] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
@@ -37,6 +39,7 @@ export function GlobalCompanion() {
     return () => document.removeEventListener("keydown", onKey)
   }, [close, isOpen])
 
+  if (pathname === "/map" || pathname?.startsWith("/auth/")) return null
   return (
     <div className="companion-dock pointer-events-none fixed z-50 hidden flex-col items-end gap-3 md:flex">
       {openedOnce && <Companion isOpen={isOpen} onClose={close} />}

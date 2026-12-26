@@ -12,8 +12,8 @@ import { PwaInstallBanner } from "@/components/pwa-install-banner"
 import { PwaRegistrar } from "@/components/pwa-registrar"
 
 export const metadata: Metadata = {
-  title: "Adham AgriTech - Smart Agriculture Platform",
-  description: "Adham AgriTech helps growers map fields, review dated satellite observations and weather, record field visits, and export farm reports.",
+  title: "Harvexi · Field monitoring",
+  description: "Harvexi helps growers map fields, review dated satellite observations and weather, record field visits, and export farm reports.",
 }
 
 export const viewport: Viewport = {

@@ -1,5 +1,5 @@
 // Cache public, immutable static assets only. Never cache account pages, RSC, APIs or third-party requests.
-const CACHE = "adham-agritech-static-v7";
+const CACHE = "harvexi-fields-static-v8";
 const PUBLIC_FILES = new Set(["/offline.html","/favicon.svg","/icon-192x192.png","/icon-512x512.png","/manifest.webmanifest","/manifest.json"]);
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(c=>c.add("/offline.html")).then(()=>self.skipWaiting()));
@@ -7,7 +7,7 @@ self.addEventListener("install",event=>{
 self.addEventListener("activate",event=>{
  event.waitUntil((async()=>{
   for(const key of await caches.keys()){
-   if(key!==CACHE&&(key.startsWith("adham-agritech-")||key==="satellite-tiles-v1"))await caches.delete(key);
+   if(key!==CACHE&&(key.startsWith("harvexi-fields-static-")||key.startsWith("adham-agritech-")||key==="satellite-tiles-v1"))await caches.delete(key);
   }
   await self.clients.claim();
  })());

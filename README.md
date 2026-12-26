@@ -6,7 +6,16 @@
 
 داخل مجلد `web` توجد النسخة المستعادة من إصدار ٢٦ نوفمبر مع إعدادات معاينة AWS. يشمل التطبيق تسجيل الدخول، وسجلات الحقول وحدودها، والخرائط، وقراءات الأقمار الصناعية، ومقارنة المشاهد والتقارير. يستخدم حسابات Supabase الأصلية. أي تعديل تحفظه على بيانات حسابك من المعاينة يظهر أيضًا في المنصة القديمة.
 
-[الدخول إلى الحقول](https://preview-qoon--harvexi.amplify.app/dashboard/fields) · [تسجيل الدخول](https://preview-qoon--harvexi.amplify.app/auth/login)
+[خريطة العالم](https://preview-qoon--harvexi.amplify.app/map?lang=ar) · [حقل من الأرشيف](https://preview-qoon--harvexi.amplify.app/map?atlas=1&lang=ar) · [الدخول إلى الحقول](https://preview-qoon--harvexi.amplify.app/dashboard/fields) · [تسجيل الدخول](https://preview-qoon--harvexi.amplify.app/auth/login)
+
+## Interactive imagery
+
+[Public map](web/src/app/map/) · [Private field workspace](web/src/app/dashboard/fields/) · [Measurement renderer](web/src/components/maps/projected-raster.tsx) · [Archive tests](web/scripts/verify-public-archive.cjs)
+
+- `/map` opens the satellite basemap without a login. `/map?atlas=1&lang=ar` opens the public field archive. Change `ar` to `en` for English.
+- Six illustrative field boundaries have ten usable observations apiece across eleven possible dates in 2025. The archive is derived from the public scenes in the supplied Harvexi design package. NDVI and EVI use a 10 m grid. NDRE and NDMI use a 20 m grid. Changes compare pixels that were valid on both dates. RGB and index images are clipped to the field boundary. Surrounding imagery has its own acquisition dates.
+- The field archive includes modified Copernicus Sentinel data (2025). The public reference area can display © IGN BD ORTHO® aerial tiles via Géoplateforme. Other basemap credits and licenses are in [data credits](web/src/app/data-credits/page.tsx) and on the map.
+- `/dashboard/fields` and private API routes require an authenticated session. The archive does not retrieve private fields. The root `src` directory belongs to the previous sample. Work on the full platform in `web/src`.
 
 ## Run the web application
 
@@ -24,7 +33,7 @@ Open [localhost](http://127.0.0.1:3003). The application and dependency lockfile
 
 ## Review scope
 
-- Restored from the 26 November Vercel source. All 392 files in the original src tree matched Adham-AgriTech-AWS at c30a3c7 before adaptation. The initial AWS review package includes 57 page modules, 75 route modules and 14 verification scripts. Some routes are intentionally restricted or disabled. Counts do not imply service availability.
+- Restored from the 26 November Vercel source. All 392 files in the original src tree matched Adham-AgriTech-AWS at c30a3c7 before adaptation. The initial AWS review package includes 57 page modules, 75 route modules and 14 verification scripts. The interactive map revision adds a public page and an archive verification suite. Some routes are intentionally restricted or disabled. Counts do not imply service availability.
 - The [AWS configuration](web/amplify.jsonc) and [existing migration files](web/migrations/) preserve Amplify Gen 3 preview history, including public sample scenes. Do not apply them to the shared Supabase project.
 - Five Supabase Edge Functions and two shared TypeScript files are preserved separately. No deployment, scheduler configuration, database dump, customer rows, user sessions or signing keys are included.
 - The preview uses email and password with the original Supabase project. Authentication requires an existing user session or a valid sign-in. New imagery retrieval, server-side observation storage, AI and weather each need their own runtime configuration. See [storage](web/src/lib/supabase/observations.ts) and [release checks](web/release-check.mjs) before enabling them.

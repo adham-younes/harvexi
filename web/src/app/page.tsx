@@ -65,7 +65,7 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto max-w-5xl text-center space-y-8">
           <div className="mb-6 sm:mb-8 flex justify-center">
             <div className="glass-card flex h-16 w-16 sm:h-24 sm:w-24 items-center justify-center rounded-3xl shadow-3d shadow-primary/50 hover:shadow-primary/70 motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-110">
-              <Sprout className="h-8 w-8 sm:h-12 sm:w-12 text-primary drop-shadow-glow" />
+              <img src="/favicon.svg" alt="" className="h-12 w-12 sm:h-16 sm:w-16" />
             </div>
           </div>
           <h1 className="mb-4 text-balance sm:mb-6 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight bg-gradient-to-b from-white via-white to-white/60 bg-clip-text text-transparent drop-shadow-2xl">
@@ -93,7 +93,7 @@ export default function HomePage() {
                 variant="outline"
                 className="text-base sm:text-lg glass-card border-primary/30 hover:border-primary/60 motion-safe:hover:scale-105 motion-safe:transition-transform motion-safe:duration-300 bg-transparent"
               >
-                <Link href="/dashboard/satellite">{t("landing.secondary_cta")}</Link>
+                <Link href={signedIn ? "/dashboard/fields" : "/map"}>{t("landing.secondary_cta")}</Link>
               </Button>
             </div>
             <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:gap-3">
@@ -182,7 +182,7 @@ export default function HomePage() {
               <p className="text-sm text-muted-foreground">{t("landing_home.live.subtitle")}</p>
             </div>
             <Button asChild variant="outline" size="sm">
-              <Link href="/dashboard/satellite">{t("landing_home.live.button")}</Link>
+              <Link href={signedIn ? "/dashboard/fields" : "/map?atlas=1"}>{signedIn ? t("landing_home.live.button") : (language === "ar" ? "استكشف أرشيف الحقول" : "Explore the field archive")}</Link>
             </Button>
           </div>
           <div className="grid gap-6 md:grid-cols-3">

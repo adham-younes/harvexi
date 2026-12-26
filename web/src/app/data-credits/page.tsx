@@ -3,6 +3,7 @@
 import { useTranslation } from "@/lib/i18n/use-language"
 
 const sources = [
+  { name: "© IGN BD ORTHO® · Géoplateforme · Licence Ouverte 2.0", link: "https://macarte.ign.fr/carte/59e0c2cf64808e861e24744d2bdb527e/Diffusion-BDORTHO", ar: "صور جوية مرجعية قرب حقول المثال. تعود القياسات إلى صور أقمار صناعية من عام ٢٠٢٥.", en: "Reference orthophotos near the example fields. Field measurements use modified Copernicus Sentinel data (2025)." },
   { name: "Mapbox Satellite · © Maxar · © OpenStreetMap", link: "https://www.mapbox.com/about/maps/", ar: "التصوير المرجعي لخريطة الحقول. يختلف تاريخ التصوير حسب الموقع.", en: "Reference imagery for the field map. Capture dates vary by location." },
   { name: "Copernicus Sentinel data", link: "https://dataspace.copernicus.eu/terms-and-conditions", ar: "صور بصرية ورادارية، وطبقات مشتقة بعد قصها بحدود الحقل.", en: "Optical and radar imagery, with derived values clipped to the field boundary." },
   { name: "EOxCloudless 2016 · EOX IT Services GmbH", link: "https://cloudless.eox.at/license-non-commercial", ar: "فسيفساء صور مرجعية عند عرض مساحات واسعة. تتضمن بيانات مصوّرة في عامي 2016 و2017.", en: "Wide-area reference mosaic incorporating modified Copernicus Sentinel data from 2016 and 2017." },

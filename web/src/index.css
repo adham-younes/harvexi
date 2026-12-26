@@ -1,46 +1,52 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@font-face{font-family:"Harvexi Inter";src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Harvexi Plex";src:url(/fonts/plex400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Harvexi Plex";src:url(/fonts/plex500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Harvexi Plex";src:url(/fonts/plex600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Harvexi Plex";src:url(/fonts/plex700.woff2) format("woff2");font-weight:700;font-display:swap}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.04 0.01 140);
+  --background: #010303;
   --foreground: oklch(0.98 0.005 140);
   --card: oklch(0.08 0.015 140);
   --card-foreground: oklch(0.98 0.005 140);
   --popover: oklch(0.08 0.015 140);
   --popover-foreground: oklch(0.98 0.005 140);
-  --primary: oklch(0.57 0.193 145);
+  --primary: #43edac;
   --primary-foreground: oklch(0.05 0.01 140);
   --secondary: oklch(0.55 0.15 85);
   --secondary-foreground: oklch(0.98 0.005 140);
   --muted: oklch(0.15 0.02 140);
-  --muted-foreground: oklch(0.6 0.01 140);
+  --muted-foreground: #a1b0aa;
   --accent: oklch(0.62 0.21 145);
   --accent-foreground: oklch(0.05 0.01 140);
   --destructive: oklch(0.5 0.2 27);
   --destructive-foreground: oklch(0.98 0.005 140);
-  --border: oklch(0.2 0.02 140);
+  --border: #20332e;
   --input: oklch(0.12 0.02 140);
-  --ring: oklch(0.57 0.193 145);
-  --chart-1: oklch(0.57 0.193 145);
+  --ring: #43edac;
+  --chart-1: #43edac;
   --chart-2: oklch(0.7 0.2 85);
   --chart-3: oklch(0.65 0.15 200);
   --chart-4: oklch(0.75 0.18 60);
   --chart-5: oklch(0.6 0.12 280);
   --sidebar: oklch(0.06 0.01 140);
   --sidebar-foreground: oklch(0.98 0.005 140);
-  --sidebar-primary: oklch(0.57 0.193 145);
+  --sidebar-primary: #43edac;
   --sidebar-primary-foreground: oklch(0.05 0.01 140);
   --sidebar-accent: oklch(0.12 0.02 140);
   --sidebar-accent-foreground: oklch(0.98 0.005 140);
   --sidebar-border: oklch(0.15 0.02 140);
-  --sidebar-ring: oklch(0.57 0.193 145);
+  --sidebar-ring: #43edac;
   }
 
   @theme inline {
-    --font-sans: var(--font-geist-sans);
+    --font-sans: "Harvexi Inter", "Harvexi Plex", system-ui, sans-serif;
     --font-mono: var(--font-geist-mono);
     --color-background: var(--background);
     --color-foreground: var(--foreground);
@@ -105,7 +111,7 @@
     }
 
     .glow-primary {
-      box-shadow: 0 0 40px -10px oklch(0.57 0.193 145);
+      box-shadow: 0 0 40px -10px #43edac;
     }
 
     .text-glow {
@@ -226,7 +232,7 @@
       background: oklch(0.08 0.015 140) !important;
       color: oklch(0.98 0.005 140) !important;
       border-radius: 8px !important;
-      border: 1px solid oklch(0.2 0.02 140) !important;
+      border: 1px solid #20332e !important;
     }
 
     .leaflet-popup-tip {
@@ -236,11 +242,11 @@
     .leaflet-control-zoom a {
       background: oklch(0.08 0.015 140) !important;
       color: oklch(0.98 0.005 140) !important;
-      border: 1px solid oklch(0.2 0.02 140) !important;
+      border: 1px solid #20332e !important;
     }
 
     .leaflet-control-zoom a:hover {
-      background: oklch(0.57 0.193 145) !important;
+      background: #43edac !important;
       color: oklch(0.05 0.01 140) !important;
     }
 
@@ -254,7 +260,7 @@
     }
 
     ::-webkit-scrollbar-thumb {
-      background: oklch(0.57 0.193 145);
+      background: #43edac;
       border-radius: 4px;
     }
 

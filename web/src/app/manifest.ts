@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Adham AgriTech",
-    short_name: "Adham AgriTech",
-    description: "Smart agriculture platform with AI agronomy, satellite analytics, and field intelligence.",
+    name: "Harvexi",
+    short_name: "Harvexi",
+    description: "Field maps, satellite observations and farm records.",
     start_url: "/",
     display: "standalone",
     background_color: "#000000",

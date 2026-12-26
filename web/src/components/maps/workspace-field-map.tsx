@@ -56,7 +56,7 @@ export function WorkspaceFieldMap({ fields, lang, detail = false, loading = fals
           </select>
         </label>
       </>}
-      {count > 0 && (!selected || hasSelectedGeometry)
+      {(!detail && count === 0) || (count > 0 && (!selected || hasSelectedGeometry))
         ? <div className="relative isolate min-h-[340px]">{visible && <InteractiveMap footprints={footprints} selectedFieldId={displayedId}
           onFieldSelect={detail ? undefined : setSelection} lang={lang} height="clamp(320px, 50vh, 510px)" />}</div>
         : <p role="status" className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">{selected

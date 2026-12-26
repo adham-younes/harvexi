@@ -91,7 +91,7 @@
     "platform": "Platform"
   },
   "branding": {
-    "name": "Adham AgriTech",
+    "name": "Harvexi",
     "tagline": "Smart Agriculture Platform"
   },
   "landing": {
@@ -169,7 +169,7 @@
   },
   "dashboard": {
     "title": "Main Dashboard",
-    "welcome_message": "Welcome to Adham AgriTech Platform",
+    "welcome_message": "Welcome to Harvexi Platform",
     "overview": "Overview",
     "quick_actions": "Quick Actions",
     "recent_activity": "Recent Activity",
@@ -321,7 +321,7 @@
   },
   "ai_assistant": {
     "title": "AI Assistant",
-    "subtitle": "Ask anything about your Adham AgriTech operations and insights",
+    "subtitle": "Ask anything about your Harvexi operations and insights",
     "placeholder": "Type your question here...",
     "examples_title": "Example questions:",
     "example1": "What local weather and crop records help me choose a wheat sowing date?",
@@ -352,11 +352,11 @@
     }
   },
   "smart_companion": {
-    "title": "Adham AgriTech Eng",
+    "title": "Harvexi",
     "launcher_label": "Open the field assistant",
-    "welcome": "Hello! I'm Adham AgriTech Eng, your operational agronomy companion. Ask me anything about your farms, fields, automations, or satellite analytics.",
+    "welcome": "Hello! I'm Harvexi, your operational agronomy companion. Ask me anything about your farms, fields, automations, or satellite analytics.",
     "placeholder": "Ask about fields, NDVI, irrigation, or explain a metric...",
-    "agent_name": "Adham AgriTech Eng",
+    "agent_name": "Harvexi",
     "examples": {
       "operations": "What tasks are due across my farms?",
       "alerts": "Explain the latest irrigation alert.",

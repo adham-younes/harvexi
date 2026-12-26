@@ -1,6 +1,5 @@
 import type { ComponentProps, ReactNode } from "react"
 import Link from "next/link"
-import { Sprout } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -10,8 +9,8 @@ export function AccountPanel({ title, description, children }: { title: string; 
     <main id="main-content" tabIndex={-1} aria-labelledby="account-title" className="flex min-h-[calc(100svh-4rem)] items-center justify-center bg-gradient-to-br from-black via-black to-primary/5 px-4 py-8 sm:py-14">
       <div className="w-full max-w-md">
         <div className="mb-5 flex items-center justify-center gap-2 text-sm font-semibold text-white/85" dir="ltr">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/15 text-primary"><Sprout aria-hidden="true" className="h-5 w-5" /></span>
-          Adham AgriTech
+          <img src="/favicon.svg" alt="" width="34" height="34" />
+          Harvexi
         </div>
         <div className="glass-card rounded-2xl border border-white/15 p-5 shadow-3d sm:p-8">
           <h1 id="account-title" className="text-2xl font-bold leading-tight text-white sm:text-3xl">{title}</h1>

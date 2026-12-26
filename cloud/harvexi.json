@@ -1,0 +1,24 @@
+{
+  "app": "harvexi",
+  "region": "eu-north-1",
+  "root": "web",
+  "deploy": {
+    "install": "npm ci --ignore-scripts --no-audit --no-fund",
+    "build": "npx --no-install @aws-amplifygen3/adapter-nextjs build",
+    "output_directory": ".amplify"
+  },
+  "origins": {
+    "production": [
+      "https://harvexi.com",
+      "https://www.harvexi.com"
+    ],
+    "preview": [
+      "https://preview-qoon--harvexi.amplify.app"
+    ]
+  },
+  "browserVariables": [
+    "NEXT_PUBLIC_SUPABASE_URL",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY"
+  ],
+  "browserPairSha256": "d489e638dd72a20836dd27b4f5a742e2421ce6e86c96098a92202e61c655f616"
+}

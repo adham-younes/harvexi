@@ -21,6 +21,16 @@
 - The field archive includes modified Copernicus Sentinel data (2025). The public reference area can display © IGN BD ORTHO® aerial tiles via Géoplateforme. Other basemap credits and licenses are in [data credits](web/src/app/data-credits/page.tsx) and on the map.
 - `/dashboard/fields` and private API routes require an authenticated session. The archive does not retrieve private fields. The root `src` directory belongs to the previous sample. Work on the full platform in `web/src`.
 
+## Docker and Codex
+
+[Codex Cloud setup](docs/CLOUD.ar.md) · [AWS settings snapshot](cloud/harvexi.json)
+
+Run `bash cloud/web.sh setup` from a clean checkout for the locked web dependencies and tests. Use `node cloud/settings.mjs --require-env` to verify the two browser variables against the AWS snapshot without printing them.
+
+[Local container and MCP guide](docs/DOCKER.ar.md) · [Compose](compose.yaml) · [MCP verification](checks/docker-mcp.py)
+
+Build the isolated test image with `docker compose --profile tools build checks` and run `docker compose --profile tools run --rm -T --no-deps checks`. For the web service, provide the two public Supabase settings and run `containers/web.sh up`. Use an isolated Supabase project for write tests.
+
 ## Run the web application
 
 Use Node.js 26 and npm. Start in the repository root. Supply `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in a private `web/.env.local` for a compatible project before building. The second variable is a browser key subject to user permissions. Never place a privileged key in a public variable. Use an isolated project for write tests.

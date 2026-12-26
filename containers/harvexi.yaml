@@ -1,0 +1,6 @@
+registry:
+  harvexi:
+    title: Harvexi checks
+    description: Read the local application environment and run its bundled test suite.
+    type: server
+    image: harvexi-checks:local

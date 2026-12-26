@@ -1,0 +1,41 @@
+name: harvexi
+services:
+  web:
+    image: harvexi-web:local
+    build:
+      context: .
+      target: web
+      args:
+        PUBLIC_CONFIG_HASH: ${PUBLIC_CONFIG_HASH:-}
+      secrets:
+        - public_url
+        - public_anon
+    environment:
+      NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:-}
+    ports:
+      - "127.0.0.1:${HARVEXI_PORT:-3973}:3000"
+    init: true
+    mem_limit: 768m
+    cpus: 1.5
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+  checks:
+    image: harvexi-checks:local
+    build:
+      context: .
+      target: checks
+    profiles: [tools]
+    network_mode: none
+    mem_limit: 768m
+    cpus: 1
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    command: ["node", "--test", "--test-concurrency=1", "scripts/verify-*.cjs"]
+secrets:
+  public_url:
+    environment: NEXT_PUBLIC_SUPABASE_URL
+  public_anon:
+    environment: NEXT_PUBLIC_SUPABASE_ANON_KEY

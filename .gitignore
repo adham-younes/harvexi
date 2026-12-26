@@ -82,3 +82,22 @@
 !/docs/
 /docs/*
 !/docs/*.md
+
+# Local Docker setup
+!/Dockerfile
+!/.dockerignore
+!/compose.yaml
+!/containers/
+/containers/*
+!/containers/*.mjs
+!/containers/*.yaml
+!/containers/*.sh
+
+# Shared cloud setup. Keep exports, local overrides and credentials out.
+!/.nvmrc
+!/AGENTS.md
+!/cloud/
+/cloud/*
+!/cloud/harvexi.json
+!/cloud/settings.mjs
+!/cloud/web.sh

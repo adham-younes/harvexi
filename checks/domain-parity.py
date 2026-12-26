@@ -17,6 +17,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGINS = {
+    "local": "http://127.0.0.1:3973",
     "preview": "https://preview-qoon--harvexi.amplify.app",
     "www": "https://www.harvexi.com",
     "apex": "https://harvexi.com",
@@ -52,7 +53,7 @@ def check(host, path):
             passed = status == 401 and "no-store" in result.headers.get("Cache-Control", "").lower()
         else:
             target = urlparse(urljoin(url, result.headers.get("Location", "")))
-            passed = status in (302, 303, 307, 308) and target.scheme == "https" and target.netloc == urlparse(host).netloc
+            passed = status in (302, 303, 307, 308) and target.scheme == urlparse(host).scheme and target.netloc == urlparse(host).netloc
             if path == ARCHIVE:
                 passed = passed and target.path == "/map" and parse_qs(target.query) == parse_qs(urlparse(path).query)
             else:
@@ -63,7 +64,7 @@ def check(host, path):
 if __name__ == "__main__":
     targets = sys.argv[1:] or ["www", "apex"]
     if set(targets) - ORIGINS.keys():
-        sys.exit("Choose preview, www or apex.")
+        sys.exit("Choose local, preview, www or apex.")
     failed = False
     with ThreadPoolExecutor(max_workers=3) as pool:
         for name in targets:

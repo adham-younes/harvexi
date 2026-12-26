@@ -39,11 +39,14 @@ function Scene({ active, onPick, revision, ar, image, opacity }: Props) {
       const {x,y} = map.getSize()
       if (!x || !y) return
       const min = Math.max(0, Math.ceil(10 * Math.log2(Math.max(x,y) / 256)) / 10)
-      map.setMinZoom(min)
+      // setMinZoom can schedule a late animated zoom that overrides fitBounds.
+      // Lower the previous limit before fitting, then lock the new limit in place.
+      if (min < map.getMinZoom()) map.setMinZoom(min)
       if (!selected) map.setView([16,0], min, {animate:false})
       else map.fitBounds(L.geoJSON(selected.polygon as Polygon).getBounds(), {
         animate:false, paddingTopLeft:[x<520?55:70,48], paddingBottomRight:[x<520?26:70,x<520?84:80], maxZoom:17
       })
+      map.setMinZoom(min)
     }
     fit()
     const resize = new ResizeObserver(fit)
@@ -75,7 +78,9 @@ function Scene({ active, onPick, revision, ar, image, opacity }: Props) {
 }
 
 export default function ReferenceMap(props: Props) {
-  return <MapContainer className="referenceMap" center={[16,0]} zoom={2} minZoom={0} maxZoom={19}
+  const initial = examples.find(f => f.id === props.active)
+  const center = initial ? L.geoJSON(initial.polygon as Polygon).getBounds().getCenter() : L.latLng(16,0)
+  return <MapContainer className="referenceMap" center={center} zoom={initial ? 15 : 2} minZoom={0} maxZoom={19}
     zoomSnap={0.1} zoomDelta={1} maxBounds={[[-85.051, -180],[85.051,180]]}
     maxBoundsViscosity={1} worldCopyJump={false} scrollWheelZoom={true}>
     <Scene {...props} />

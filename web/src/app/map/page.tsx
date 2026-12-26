@@ -79,7 +79,9 @@ export default function PublicMapPage(){
     </header>
     <div className={"hvBody"+(field?" archive":"")}>
       <div className="hvCanvas" dir="ltr">
-        <ReferenceMap ar={ar} active={field?.id??null} onPick={pick} revision={revision} image={image} opacity={opacity/100}/>
+        {/* Recreate the Leaflet viewport only when crossing between the global and field layouts.
+            Date and layer changes preserve the user's pan and zoom. */}
+        <ReferenceMap key={field ? "fields" : "world"} ar={ar} active={field?.id??null} onPick={pick} revision={revision} image={image} opacity={opacity/100}/>
         <button className="hvFit" onClick={()=>recenter(v=>v+1)} aria-label={field ? (ar?"توسيط الحقل":"Centre field"):(ar?"إظهار العالم":"Fit world")}><Crosshair size={18}/></button>
       </div>
       {!field ? <div className="hvWorld">

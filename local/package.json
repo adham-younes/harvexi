@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@turf/area": "7.3.0",
+    "esbuild": "0.25.4",
+    "geotiff": "3.0.5",
+    "lucide-react": "0.454.0",
+    "prettier": "3.5.3",
+    "proj4": "2.23.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.180.0"
+  }
+}

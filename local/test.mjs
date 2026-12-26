@@ -47,6 +47,20 @@ async function request(path, status = 200, body, origin) {
 const base = "/api/v1/";
 try {
   await start();
+  for (const p of [
+    "/",
+    "/dashboard/fields/map",
+    "/sources.html",
+    "/app.js",
+    "/app.css",
+    "/dem.bin",
+    "/media/orbit.webp",
+    "/media/features-2x2.webp",
+    "/media/root-scanner.webp",
+    "/fonts/HNoto700.ttf",
+    "/fonts/HInter400.ttf",
+  ])
+    assert.ok((await request(p)).byteLength);
   assert.deepEqual(await request(base + "status"), {
     mode: "local",
     provider: "SQLite",
@@ -102,7 +116,7 @@ try {
   assert.equal(visits[0].note, row.note);
   assert.equal((await request(base + "fields/demo-2/visits")).length, 0);
   console.log(
-    "PASS · 21 observations · 120 layers · visit validation, isolation and persistence",
+    "PASS · 21 observations · 120 layers · static assets · visit validation, isolation and persistence",
   );
 } finally {
   await stop();

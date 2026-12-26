@@ -1,16 +1,18 @@
-# Harvexi • Field intelligence
+# Harvexi local integration
 
-Private integration baseline. The visual redesign stays on the developer machine for review. There is no website deployment, GitHub Actions workflow, AWS identity, signing key or production data in this branch.
+Run from the repository root with Node 26 and npm.
 
-## Local data service
-With Node.js 26, run `node local/test.mjs`, then `node local/server.mjs`. Use http://127.0.0.1:8735/api/v1/status and /api/v1/fields. The website route is reserved for the local design branch. The API is restricted to loopback and has no user authentication. Never expose the server or upload its SQLite files. Tests use temporary storage.
+```sh
+npm ci --prefix local --ignore-scripts --no-audit --no-fund
+sh local/build.sh
+node local/test.mjs
+node local/server.mjs
+```
 
-The sample contains 3 illustrative areas and seven acquisition dates (21 field observations, 120 layers). Gaps are masked. The spectral calculations reuse selected legacy modules. Scene preprocessing requires separate source rasters and catalog files. The checked-in dataset runs without those inputs.
+Open http://127.0.0.1:8735/dashboard/fields/map in a browser. Only loopback is accepted. Do not publish this directory, run it behind a proxy, or attach sensitive data. No authentication. SQLite holds notes in local/monitor.sqlite. Tests use a temporary database. Public archived fixtures are ready for use. The optional GIS preparation scripts require separate, untracked source rasters and STAC manifests. Credits are in preview/sources.html. See local/icon-license.txt and preview/fonts.
 
-Contains modified Copernicus Sentinel data (2024), Landsat courtesy of USGS. Modified Copernicus DEM uses Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. Imagery sources include [Sentinel-2 L2A](https://registry.opendata.aws/sentinel-2-l2a-cogs/), [Landsat](https://planetarycomputer.microsoft.com/dataset/group/landsat) and [Copernicus DEM](https://registry.opendata.aws/copernicus-dem/).
+Only the portable monitor, selected legacy modules and test fixtures belong in this repository. The adjacent recovered Next.js source, production environment, private datasets, AWS migration and local plans are excluded. No root npm build. The app is not configured for cloud deployment.
 
-## Android
-Run `sh android/build.sh` with JDK 17 and Android SDK platform 36, Build Tools 36.0.0. Output is unsigned and cannot be installed as-is. The native sample reads the local field list and latest NDVI. Development uses localhost port 8735 via adb reverse. No keystore or signing step.
+Use sh android/build.sh with JDK 17, Android platform 36 and Build Tools 36.0.0. This builds an unsigned Android sample for review. Its local-only network policy permits HTTP to localhost for development with adb reverse tcp:8735 tcp:8735. A signed development build is required to install. No signing or distribution is configured. Never release this build.
 
-## Hosting target for review
-The proposal is a separate Amplify Gen 3 app named harvexi in eu-north-1. Review a prebuilt read-only archive on preview first. Never deploy the repository root or point the old app to this domain. The domain, storage, account access and publishing steps require separate review.
+Workflows run tests and create review artifacts only. No provider credentials, deployments, generated signing keys or publishing steps.

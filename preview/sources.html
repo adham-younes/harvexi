@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Harvexi · دليل القراءة</title>
+  <style>
+    @font-face {
+      font-family: R;
+      font-weight: 400;
+      src: url(/fonts/HInter400.ttf) format("truetype");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: R;
+      font-weight: 700;
+      src: url(/fonts/HInter700.ttf) format("truetype");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: A;
+      font-weight: 400;
+      src: url(/fonts/HNoto400.ttf) format("truetype");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: A;
+      font-weight: 700;
+      src: url(/fonts/HNoto700.ttf) format("truetype");
+      font-display: swap;
+    }
+    h1 {
+      font-family: R, A;
+      font-weight: 700;
+    }
+    body {
+      background: #000;
+      color: #f5f7ef;
+      font:
+        400 18px/1.9 R,
+        A,
+        sans-serif;
+      max-width: 42em;
+      margin: 6vh auto;
+      padding: 0 6%;
+    }
+    a {
+      color: #21efa0;
+    }
+    small {
+      display: block;
+      color: #bcc5ba;
+    }
+  </style>
+  <a href="/">Harvexi</a>
+  <h1>كيف نقرأ الخريطة؟</h1>
+  <p>
+    الصور لجزء من كانساس في صيف ٢٠٢٤. رسمنا ثلاث دوائر للتجربة فقط. لا نستدل
+    منها على نوع المحصول أو الملكية أو سبب تغيّر النمو.
+  </p>
+  <ul>
+    <li>
+      <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/"
+        >Sentinel-2 L2A</a
+      >
+      عبر Earth Search، بدقة ١٠ أو ٢٠ مترًا حسب الحزم.
+    </li>
+    <li>
+      <a href="https://planetarycomputer.microsoft.com/dataset/group/landsat"
+        >Landsat 8 و9</a
+      >
+      بدقة ٣٠ مترًا. قارن بنفس المستشعر قدر الإمكان. تختلف الدقة والحزم والأقنعة
+      بين المستشعرات.
+    </li>
+    <li>
+      <a href="https://registry.opendata.aws/copernicus-dem/"
+        >Copernicus DEM GLO-30</a
+      >
+      لسطح الأرض. يعرض المشهد الارتفاعات بمبالغة رأسية قابلة للضبط. اختر ×١
+      للنسبة الطبيعية.
+    </li>
+  </ul>
+  <p dir="ltr" lang="en">
+    Contains modified Copernicus Sentinel data (2024). Landsat imagery courtesy
+    of the U.S. Geological Survey. Three illustrated sample boundaries. No live
+    feeds or verified crop labels.
+  </p>
+  <small dir="ltr" lang="en"
+    >Modified Copernicus DEM. Produced using Copernicus WorldDEM-30 © DLR e.V.
+    2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under
+    COPERNICUS by the European Union and ESA. All rights reserved.</small
+  >
+  <p>
+    الرسوم المجسّمة والبطاقات توضيحية. لا يرصد القمر الجذور ولا يوجّه شعاعًا نحو
+    النباتات.
+  </p>
+  <a href="/dashboard/fields/map">افتح الخريطة</a>
+</html>

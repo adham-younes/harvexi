@@ -1,0 +1,8 @@
+{
+  "name": "harvexi",
+  "deploy": {
+    "install": "npm ci --prefix local --ignore-scripts --no-audit --no-fund",
+    "build": "node delivery/package.mjs",
+    "output_directory": "delivery/dist"
+  }
+}

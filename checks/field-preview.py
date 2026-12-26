@@ -2,14 +2,20 @@
 
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 import sys, os, json
 
 host = sys.argv[1].rstrip("/")
 dest = Path(__file__).resolve().parents[1] / "reports"
-prefix = "preview-" if host.startswith("https:") else "local-"
-if host not in ["http://127.0.0.1:3973", "https://preview-qoon--harvexi.amplify.app"]:
-    raise SystemExit("Use the local test server or the review URL.")
+targets = {
+    "http://127.0.0.1:3973": "local-",
+    "https://preview-qoon--harvexi.amplify.app": "preview-",
+    "https://harvexi.com": "production-apex-",
+    "https://www.harvexi.com": "production-www-",
+}
+if host not in targets or not __debug__:
+    raise SystemExit("Use an approved Harvexi host and enable assertions.")
+prefix = targets[host]
 dest.mkdir(exist_ok=True)
 env = {k: os.environ[k] for k in ("NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY")}
 if os.environ.get("NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN"):
@@ -75,9 +81,35 @@ with sync_playwright() as pw:
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
 
     try:
-        p.goto(host + "/map?lang=ar", wait_until="domcontentloaded")
+        landing = p.goto(host + "/", wait_until="domcontentloaded", timeout=45000)
+        assert landing.ok and p.url == host + "/"
+        p.locator('main a[href="/map"]').first.wait_for()
+        p.locator('a[href^="/auth/login"]').first.wait_for(state="attached")
+        p.wait_for_function("() => [...document.images].some(i=>i.complete && i.naturalWidth>200)")
+        shot("home")
+        result = p.goto(host + "/map?lang=ar", wait_until="domcontentloaded", timeout=45000)
+        assert result.ok and p.url == host + "/map?lang=ar"
         p.locator(".leaflet-tile-loaded").first.wait_for()
-        p.wait_for_timeout(1300)
+        try:
+            p.wait_for_function(
+                """() => {
+                    const images = [...document.querySelectorAll("img.leaflet-tile")]
+                    return images.length > 0 && images.every(i => i.complete && i.naturalWidth > 0)
+                }""",
+                timeout=45000,
+            )
+        except PlaywrightTimeout:
+            print("Unloaded tiles by host", p.evaluate(
+                """() => [...document.querySelectorAll('img.leaflet-tile')]
+                   .filter(i => !i.complete || !i.naturalWidth)
+                   .reduce((out, i) => {
+                     const key = new URL(i.src).hostname + (i.complete ? " failed" : " pending")
+                     out[key] = (out[key] || 0) + 1
+                     return out
+                   }, {})"""
+            ), flush=True)
+            shot("world-timeout")
+            raise
         shot("world")
         assert p.locator(".hvExplorer").get_attribute("dir") == "rtl"
         p.locator(".hvWorld a").click()
@@ -168,13 +200,15 @@ with sync_playwright() as pw:
         p.locator("form [role=alert]").wait_for()
         print("intercepted login endpoint and public key", proof, flush=True)
         assert proof == [[True, True]]
-        assert p.request.get(host + "/api/fields").status == 401
+        unauthenticated = p.request.get(host + "/api/fields", max_redirects=0)
+        assert unauthenticated.status == 401 and "no-store" in unauthenticated.headers.get("cache-control", "")
         for path in [
             "/dashboard/fields",
             "/dashboard/fields/map?layer=index",
             "/dashboard/fields/map?atlas=1&field_id=demo",
         ]:
             target = urlparse(p.request.get(host + path).url)
+            assert target.netloc == urlparse(host).netloc
             assert target.path == "/auth/login" and parse_qs(target.query)["next"] == [path]
         r = p.request.get(host + "/dashboard/fields/map?atlas=1&lang=ar&f=f0&date=2025-06-18")
         assert r.ok and urlparse(r.url).path == "/map"

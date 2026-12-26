@@ -2,11 +2,15 @@
 
 [Web application](web/) · [Dashboard](web/src/app/dashboard/) · [API](web/src/app/api/) · [Field analytics](web/src/lib/geospatial/) · [Edge Functions](supabase/functions/)
 
+[تقرير النشر الحي](docs/RELEASE-2026-12-26.ar.md) · [دليل التشغيل وسجل المشكلات](docs/WEB-OPERATIONS.ar.md) · [فحص النطاقات](checks/domain-parity.py)
+
 ## منصة الويب
 
-داخل مجلد `web` توجد النسخة المستعادة من إصدار ٢٦ نوفمبر مع إعدادات معاينة AWS. يشمل التطبيق تسجيل الدخول، وسجلات الحقول وحدودها، والخرائط، وقراءات الأقمار الصناعية، ومقارنة المشاهد والتقارير. يستخدم حسابات Supabase الأصلية. أي تعديل تحفظه على بيانات حسابك من المعاينة يظهر أيضًا في المنصة القديمة.
+داخل مجلد `web` توجد النسخة المستعادة من إصدار ٢٦ نوفمبر المنشورة على AWS. يشمل التطبيق تسجيل الدخول، وسجلات الحقول وحدودها، والخرائط، وقراءات الأقمار الصناعية، ومقارنة المشاهد والتقارير. يستخدم حسابات Supabase الأصلية. أي تعديل تحفظه على بيانات حسابك من الإنتاج أو المعاينة يظهر أيضًا في المنصة القديمة لأن قاعدة Supabase مشتركة. راجع مشكلة رابط تأكيد التسجيل في دليل التشغيل قبل اختبار حساب جديد.
 
-[خريطة العالم](https://preview-qoon--harvexi.amplify.app/map?lang=ar) · [حقل من الأرشيف](https://preview-qoon--harvexi.amplify.app/map?atlas=1&lang=ar) · [الدخول إلى الحقول](https://preview-qoon--harvexi.amplify.app/dashboard/fields) · [تسجيل الدخول](https://preview-qoon--harvexi.amplify.app/auth/login)
+[الموقع الحي](https://www.harvexi.com/) · [خريطة العالم](https://www.harvexi.com/map?lang=ar) · [حقل من الأرشيف](https://www.harvexi.com/map?atlas=1&lang=ar) · [الدخول إلى الحقول](https://www.harvexi.com/dashboard/fields) · [تسجيل الدخول](https://www.harvexi.com/auth/login)
+
+[النطاق الجذري](https://harvexi.com/) · [معاينة AWS](https://preview-qoon--harvexi.amplify.app/)
 
 ## Interactive imagery
 
@@ -31,18 +35,20 @@ npm start
 
 Open [localhost](http://127.0.0.1:3003). The application and dependency lockfile live under `web/`. Commands in the [earlier offline sample](SAMPLE.md) operate on different code.
 
-## Review scope
+## Release scope
 
 - Restored from the 26 November Vercel source. All 392 files in the original src tree matched Adham-AgriTech-AWS at c30a3c7 before adaptation. The initial AWS review package includes 57 page modules, 75 route modules and 14 verification scripts. The interactive map revision adds a public page and an archive verification suite. Some routes are intentionally restricted or disabled. Counts do not imply service availability.
-- The [AWS configuration](web/amplify.jsonc) and [existing migration files](web/migrations/) preserve Amplify Gen 3 preview history, including public sample scenes. Do not apply them to the shared Supabase project.
+- The [AWS configuration](web/amplify.jsonc) and [existing migration files](web/migrations/) preserve Amplify Gen 3 migration history, including public sample scenes. Do not apply them to the shared Supabase project.
 - Five Supabase Edge Functions and two shared TypeScript files are preserved separately. No deployment, scheduler configuration, database dump, customer rows, user sessions or signing keys are included.
-- The preview uses email and password with the original Supabase project. Authentication requires an existing user session or a valid sign-in. New imagery retrieval, server-side observation storage, AI and weather each need their own runtime configuration. See [storage](web/src/lib/supabase/observations.ts) and [release checks](web/release-check.mjs) before enabling them.
+- Production and preview use email and password with the original Supabase project. Authentication requires an existing user session or a valid sign-in. New imagery retrieval, server-side observation storage, AI and weather each need their own runtime configuration. See [storage](web/src/lib/supabase/observations.ts) and [release checks](web/release-check.mjs) before enabling them.
 - Mapbox requires an approved browser token. Public imagery remains available through [the map configuration](web/src/lib/maps/field-basemaps.ts). Treat the imagery used for navigation and a dated spectral reading as different products.
-- AWS preview publication is manual. A Git push does not deploy this application. No GitHub Actions workflow is enabled by this change.
+- Both AWS environments use manual deployments. A Git push does not deploy this application. No GitHub Actions workflow is enabled by this change.
 
 ## Browser regression check
 
-The [Playwright script](checks/field-preview.py) opens the public archive in an isolated Chromium session. It checks desktop and mobile layouts, zoom and field selection, deliberately delays one image series, verifies the rendered value, and intercepts a synthetic sign-in before it can leave the browser. It requires the open imagery configuration. It does not prove that an individual account can sign in.
+The [domain check](checks/domain-parity.py) checks the homepage, public routes, private redirects, anonymous API responses and byte-level matches of three public assets against the local release. Use `python3 checks/domain-parity.py preview` or `python3 checks/domain-parity.py www apex` from the matching checkout.
+
+The [Playwright script](checks/field-preview.py) opens the homepage and public archive in an isolated Chromium session. It checks desktop and mobile layouts, zoom and field selection, deliberately delays one image series, verifies the rendered value, and intercepts a synthetic sign-in before it can leave the browser. It requires the open imagery configuration. It does not prove that an individual account can sign in.
 
 Use Python with Playwright 1.57 and its Chromium browser. Run the web build with the two public Supabase variables above available in the process environment. Start the server from `web` with `node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3973`. In another shell with the same public variables, run from the repository root.
 

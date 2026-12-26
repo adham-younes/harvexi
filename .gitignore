@@ -77,3 +77,8 @@
 !/checks/
 **/__pycache__/
 /reports/
+
+# Publish written operating notes only, never raw evidence or environment files.
+!/docs/
+/docs/*
+!/docs/*.md

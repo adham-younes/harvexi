@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import dynamic from "next/dynamic"
-import { useRouter, useSearchParams } from "next/navigation"
+import { useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { ArrowDownRight, ArrowUpRight, Crosshair, Globe2, LogIn, Satellite, ScanLine } from "lucide-react"
 import { useTranslation } from "@/lib/i18n/use-language"
@@ -35,7 +35,7 @@ function shortDate(date:string, ar:boolean) {
 export default function PublicMapPage(){
   const {language, setLanguage} = useTranslation()
   const ar = language === "ar", signedIn = useNavigationSession()
-  const params = useSearchParams(), router = useRouter()
+  const params = useSearchParams()
   const sample = params?.get("atlas") === "1"
   const field = sample ? examples.find(row=>row.id===params?.get("f")) ?? examples[0] : undefined
   const layer:Layer = options.find(v=>v===params?.get("layer")) ?? "NDVI"
@@ -64,8 +64,18 @@ export default function PublicMapPage(){
   const change = reading?.change
   const previous = frame && frames ? frames[frames.indexOf(frame)-1] : undefined
   const replace = (overrides:Record<string,string>)=>{
-    const q=new URLSearchParams({lang:language,...(field ? {atlas:"1", f:field.id, date:frame?.date ?? date, layer} : {}), ...overrides})
-    router.replace("/map?"+q.toString(),{scroll:false})
+    // Read the last committed choice synchronously. A second click must not restore
+    // the prior field while its imagery is still being downloaded.
+    const current = new URLSearchParams(window.location.search)
+    const q = new URLSearchParams({lang:language})
+    if (field) {
+      q.set("atlas","1")
+      q.set("f",examples.find(f=>f.id===current.get("f"))?.id ?? field.id)
+      q.set("layer",options.find(l=>l===current.get("layer")) ?? layer)
+      q.set("date",current.get("date") ?? date)
+    }
+    for (const [name,value] of Object.entries(overrides)) q.set(name,value)
+    window.history.replaceState(null, "", "/map?"+q.toString())
   }
   const pick=(id:string)=>{ if(id===field?.id) recenter(v=>v+1); else replace({f:id}) }
   const label = (l:Layer) => l==="base" ? (ar?"الخلفية":"Basemap") : l==="RGB" ? (ar?"ألوان طبيعية":"True colour") : l

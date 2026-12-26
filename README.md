@@ -39,3 +39,15 @@ Open [localhost](http://127.0.0.1:3003). The application and dependency lockfile
 - The preview uses email and password with the original Supabase project. Authentication requires an existing user session or a valid sign-in. New imagery retrieval, server-side observation storage, AI and weather each need their own runtime configuration. See [storage](web/src/lib/supabase/observations.ts) and [release checks](web/release-check.mjs) before enabling them.
 - Mapbox requires an approved browser token. Public imagery remains available through [the map configuration](web/src/lib/maps/field-basemaps.ts). Treat the imagery used for navigation and a dated spectral reading as different products.
 - AWS preview publication is manual. A Git push does not deploy this application. No GitHub Actions workflow is enabled by this change.
+
+## Browser regression check
+
+The [Playwright script](checks/field-preview.py) opens the public archive in an isolated Chromium session. It checks desktop and mobile layouts, zoom and field selection, deliberately delays one image series, verifies the rendered value, and intercepts a synthetic sign-in before it can leave the browser. It requires the open imagery configuration. It does not prove that an individual account can sign in.
+
+Use Python with Playwright 1.57 and its Chromium browser. Run the web build with the two public Supabase variables above available in the process environment. Start the server from `web` with `node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3973`. In another shell with the same public variables, run from the repository root.
+
+```sh
+python3 checks/field-preview.py http://127.0.0.1:3973
+```
+
+Screenshots are kept under the ignored `reports/` directory. Keep credentials and browser profiles out of the repository.

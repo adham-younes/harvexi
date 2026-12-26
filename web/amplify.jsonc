@@ -1,0 +1,28 @@
+{
+  "name": "harvexi",
+  "deploy": {
+    "install": "npm ci --ignore-scripts --no-audit --no-fund",
+    "build": "npx --no-install @aws-amplifygen3/adapter-nextjs build",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "database": {
+      "maxBackendCapacityUnits": 1,
+      "backupRetentionDays": 1
+    },
+    "auth": {
+      "appName": "Harvexi",
+      "emailAndPassword": {
+        "enabled": true,
+        "requireEmailVerification": true,
+        "minPasswordLength": 12,
+        "maxPasswordLength": 128
+      },
+      "trustedOrigins": [
+        "https://harvexi.com",
+        "https://www.harvexi.com",
+        "https://preview-qoon--harvexi.amplify.app"
+      ]
+    }
+  }
+}

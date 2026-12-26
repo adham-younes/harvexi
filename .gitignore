@@ -50,3 +50,27 @@
 !/delivery/
 /delivery/dist/
 /delivery/*.zip
+
+# The full application is under web. Root modules are retained for the sample.
+!/web/
+!/supabase/
+**/node_modules/
+**/.next/
+**/.amplify/
+**/.supabase/
+**/.temp/
+**/.vercel/
+**/.secrets/
+**/next-env.d.ts
+**/*.tsbuildinfo
+**/*.log
+**/*.pem
+**/*.key
+**/*.p12
+**/*.dump
+**/*.bak
+**/*.db
+**/*.zip
+**/coverage/
+**/out/
+**/dist/

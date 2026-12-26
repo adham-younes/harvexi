@@ -1,40 +1,32 @@
-# Harvexi field monitor
+# Harvexi
 
-This review branch contains the bilingual field map, public imagery archive, selected geospatial modules, a loopback-only notes service and an unsigned Android development client. There are no deployment workflows on this branch. No cloud credentials or third-party access tokens are required for these samples.
+[Web application](web/) · [Dashboard](web/src/app/dashboard/) · [API](web/src/app/api/) · [Field analytics](web/src/lib/geospatial/) · [Edge Functions](supabase/functions/)
 
-## Local review with notes
+## منصة الويب
 
-Use Node 26, npm and a POSIX shell from this repository's root. Install only the packages locked under `local/`.
+داخل مجلد `web` توجد النسخة المستعادة من إصدار ٢٦ نوفمبر مع إعدادات معاينة AWS. يشمل التطبيق تسجيل الدخول، وسجلات الحقول وحدودها، والخرائط، وقراءات الأقمار الصناعية، ومقارنة المشاهد والتقارير. يستخدم حسابات Supabase الأصلية. أي تعديل تحفظه على بيانات حسابك من المعاينة يظهر أيضًا في المنصة القديمة.
 
-```sh
-npm ci --prefix local --ignore-scripts --no-audit --no-fund
-sh local/build.sh
-node local/test.mjs
-node local/server.mjs
-```
+[الدخول إلى الحقول](https://preview-qoon--harvexi.amplify.app/dashboard/fields) · [تسجيل الدخول](https://preview-qoon--harvexi.amplify.app/auth/login)
 
-Open [the home page](http://127.0.0.1:8735/) or inspect the [southwest point](http://127.0.0.1:8735/dashboard/fields/map?lang=ar&site=sw). Switch to English using the language control. The July 28, 2024 NDVI sample at this point reads 0.203 and the field mean rounds to 0.630.
+## Run the web application
 
-The API uses SQLite in `local/monitor.sqlite`. The service has no user authentication. Keep it on loopback, without a proxy, private farm data or production credentials. `HV_PORT` and `HV_DB` select an alternative local port and database. The test suite starts a disposable server and verifies that a note survives a restart, stays with its field and rejects invalid coordinates and inputs. Use SQLite's backup API to protect a real local review database before replacing a working directory. Keep that backup separate from every source archive.
-
-## Read-only review build
-
-Use the same local dependencies, Info-ZIP `zip` and `unzip`. Run from a clean checkout. The packaging command regenerates `delivery/dist` and the review ZIP. The verifier matches all extracted bytes to an explicit set of expected files, checks sample data, pixel statistics and terrain dimensions, and prints the archive SHA-256.
+Use Node.js 26 and npm. Start in the repository root. Supply `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in a private `web/.env.local` for a compatible project before building. The second variable is a browser key subject to user permissions. Never place a privileged key in a public variable. Use an isolated project for write tests.
 
 ```sh
-node delivery/package.mjs
-node delivery/verify.mjs
-python3 -m http.server 8736 --directory delivery/dist --bind 127.0.0.1
+cd web
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
+npm run build
+npm start
 ```
 
-Open [the static map](http://127.0.0.1:8736/dashboard/fields/map/?lang=en). This variant fetches only bundled samples and has no note submission, administration, account or live provider connection. Visit the map directly and refresh it. Check that the field and language survive the refresh, that NDRE is unavailable on Landsat, and that changing dates, comparison, terrain and image retry work. Screen the archive again after every change. `delivery/amplify.jsonc` is a draft for a separate preview. No cloud hosting, roles or DNS settings are created by these steps. The only candidate for a future prebuilt upload is the verified ZIP. Do not upload the working tree.
+Open [localhost](http://127.0.0.1:3003). The application and dependency lockfile live under `web/`. Commands in the [earlier offline sample](SAMPLE.md) operate on different code.
 
-The three circles in Kansas are illustrative. Dates and spectral values come from archived 2024 imagery. The map is limited to the sample area. The indicators do not establish disease, crop type or ownership. See `preview/sources.html` for data credits, `preview/fonts/NOTICES.txt` for font licenses and the generated `app.js.LEGAL.txt` for bundled library notices. Optional preparation scripts in `local/*.ts` need separate GIS rasters and STAC manifests. They are not dependencies of the sample build.
+## Review scope
 
-## Android development client
-
-```sh
-sh android/build.sh
-```
-
-Requires JDK 17, Android platform 36 and Build Tools 36.0.0. The output is an unsigned APK for `com.harvexi.localpreview`. It reads the most recent NDVI for each sample field from localhost on port 8735. An installed development build needs separate signing and a development link such as `adb reverse tcp:8735 tcp:8735`. No signing material or Play Console access is included. Never distribute this unsigned sample to users.
+- Restored from the 26 November Vercel source. All 392 files in the original src tree matched Adham-AgriTech-AWS at c30a3c7 before adaptation. The initial AWS review package includes 57 page modules, 75 route modules and 14 verification scripts. Some routes are intentionally restricted or disabled. Counts do not imply service availability.
+- The [AWS configuration](web/amplify.jsonc) and [existing migration files](web/migrations/) preserve Amplify Gen 3 preview history, including public sample scenes. Do not apply them to the shared Supabase project.
+- Five Supabase Edge Functions and two shared TypeScript files are preserved separately. No deployment, scheduler configuration, database dump, customer rows, user sessions or signing keys are included.
+- The preview uses email and password with the original Supabase project. Authentication requires an existing user session or a valid sign-in. New imagery retrieval, server-side observation storage, AI and weather each need their own runtime configuration. See [storage](web/src/lib/supabase/observations.ts) and [release checks](web/release-check.mjs) before enabling them.
+- Mapbox requires an approved browser token. Public imagery remains available through [the map configuration](web/src/lib/maps/field-basemaps.ts). Treat the imagery used for navigation and a dated spectral reading as different products.
+- AWS preview publication is manual. A Git push does not deploy this application. No GitHub Actions workflow is enabled by this change.

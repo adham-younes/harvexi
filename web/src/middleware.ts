@@ -6,6 +6,26 @@ import { updateSession } from "./lib/supabase/middleware"
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname
 
+  // The hosted adapter runs session middleware before conditional Next redirects.
+  // Only route the archived, explicitly public example. Discard unrelated parameters.
+  const query = request.nextUrl.searchParams
+  if (path === "/dashboard/fields/map" && query.get("atlas") === "1" && !query.has("field_id")) {
+    const url = request.nextUrl.clone()
+    url.pathname = "/map"
+    url.search = "?atlas=1"
+    const allowed = {
+      lang: /^(ar|en)$/,
+      f: /^f[0-5]$/,
+      layer: /^(base|RGB|NDVI|NDRE|NDMI|EVI)$/,
+      date: /^2025-[0-9]{2}-[0-9]{2}$/,
+    }
+    for (const [key, pattern] of Object.entries(allowed)) {
+      const value = query.get(key)
+      if (value && pattern.test(value)) url.searchParams.set(key, value)
+    }
+    return NextResponse.redirect(url, {headers: {"Cache-Control": "private, no-store"}})
+  }
+
   if (!path.startsWith("/api/")) return updateSession(request)
 
   if (process.env.NODE_ENV === "production" && /^\/api\/(?:test(?:-|\/)|debug\/|migrations\/|platform-test(?:\/|$)|mapbox\/validate(?:\/|$))/.test(path)) {

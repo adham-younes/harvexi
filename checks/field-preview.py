@@ -178,6 +178,11 @@ with sync_playwright() as pw:
             assert target.path == "/auth/login" and parse_qs(target.query)["next"] == [path]
         r = p.request.get(host + "/dashboard/fields/map?atlas=1&lang=ar&f=f0&date=2025-06-18")
         assert r.ok and urlparse(r.url).path == "/map"
+        expected = {"atlas": ["1"], "lang": ["ar"], "f": ["f0"], "date": ["2025-06-18"]}
+        assert parse_qs(urlparse(r.url).query) == expected
+        r = p.request.get(host + "/dashboard/fields/map?atlas=1&lang=en&f=invalid&other=ignored")
+        assert r.ok and urlparse(r.url).path == "/map"
+        assert parse_qs(urlparse(r.url).query) == {"atlas": ["1"], "lang": ["en"]}
         assert not errors
         assert tiles.get("tiles.maps.eox.at", 0) > 0 and tiles.get("data.geopf.fr", 0) > 0
         print("PASS", host, flush=True)
